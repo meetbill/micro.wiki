@@ -59,3 +59,9 @@ $ ./micro server
 		"proxy",    // :8081
 		"api",      // :8080
 ```
+# 3 service 依赖 go 1.23 版本
+```
+$ ../micro run .
+Exit status 1: go: errors parsing go.mod:
+/micro-4.6.0/helloworld/go.mod:3: invalid go version '1.19.3': must match format 1.23
+```
