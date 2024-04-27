@@ -24,3 +24,38 @@ import (
 ## 1.2 代价
 glebarez/sqlite性能不及官方驱动，但牺牲少部分性能来换取方便个人觉得还是值得的，如果没有跨平台需求，使用官方默认驱动即可
 静态编译打包后的文件体积明显增加
+
+# 2 启动时报某个服务一直在重启
+```
+$ ./micro server
+2024-04-27 17:39:50  file=server/server.go:74 level=info Starting server
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering registry
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering broker
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering network
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering runtime
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering config
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering store
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering events
+2024-04-27 17:39:50  file=server/server.go:129 level=info Registering auth
+2024-04-27 17:39:50  file=server/server.go:139 level=info Starting runtime
+2024-04-27 17:39:50  file=grpc/grpc.go:993 level=info Server [grpc] Listening on 0.0.0.0:8081
+2024-04-27 17:39:50  file=http/http.go:93 level=info HTTP Server Listening on 0.0.0.0:8080
+2024-04-27 17:39:50  file=local/service.go:276 level=error Service auth terminated with error exit status 1
+2024-04-27 17:39:50  file=local/service.go:162 level=info Service auth has stopped with status: error
+2024-04-27 17:39:50  file=local/service.go:173 level=info Restarting service auth
+```
+## 2.1 方案
+看是否有占用此端口的服务运行
+> cmd/client/util/util.go
+```
+		"network",  // :8085 (peer), :8443 (proxy)
+		"runtime",  // :8088
+		"registry", // :8000
+		"config",   // :8001
+		"store",    // :8002
+		"broker",   // :8003
+		"router",   // :8084
+		"auth",     // :8010
+		"proxy",    // :8081
+		"api",      // :8080
+```
